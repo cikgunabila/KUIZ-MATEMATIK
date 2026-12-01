@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Misi Penembak Sudut</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4ff;color:#1e293b;font-family:Arial,sans-serif}.wrap{max-width:900px;margin:20px auto;padding:14px}.hero{background:linear-gradient(120deg,#0f766e,#2563eb);color:white;border-radius:18px;padding:24px;text-align:center}.hero h1{margin:0 0 8px;font-size:28px}.panel{background:white;border-radius:15px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #0f172a12}input{padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin:5px;max-width:190px}.q{padding:16px 0;border-top:1px solid #e2e8f0}.q:first-child{border:0}.tag{font-size:12px;font-weight:bold;color:#64748b}.question{font-weight:bold;font-size:18px;margin:8px 0 12px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{background:#eff6ff;color:#1e3a8a;text-align:left;border:2px solid transparent;border-radius:10px;padding:12px;font-size:15px;cursor:pointer}.opt.sel{border-color:#2563eb;background:#dbeafe}.feedback{margin-top:8px;font-size:14px;font-weight:bold}.btn{border:0;border-radius:10px;padding:12px 18px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin:5px}.btn.alt{background:#475569}#result{text-align:center;font-size:20px;font-weight:bold;padding:14px;border-radius:12px;background:#ecfdf5;margin-top:12px}.small{font-size:14px;color:#475569}@media(max-width:550px){.opts{grid-template-columns:1fr}.hero h1{font-size:23px}}
+</style></head><body><div class="wrap">
+<div class="hero"><h1>🎯 MISI PENEMBAK SUDUT</h1><p>Matematik Tingkatan 1 • Sudut dan Garis</p><p>20 soalan aras mudah dan sederhana</p></div>
+<div class="panel"><b>Nama:</b><input id="nama" placeholder="Nama murid"> <b>Kelas:</b><input id="kelas" placeholder="Kelas"><p class="small">Pilih satu jawapan yang paling tepat bagi setiap soalan. Jawab semua soalan sebelum menekan butang Hantar.</p></div>
+<div class="panel" id="quiz"></div><div class="panel"><button class="btn" onclick="mark()">🎯 Hantar Jawapan</button><button class="btn alt" onclick="location.reload()">Cuba Semula</button><div id="result"></div><div id="review" aria-live="polite"></div></div></div>
+<script>
+const qs=[
+["Sudut yang besarnya 35° ialah sudut ...",["Tirus","Cakah","Refleks","Lurus"],0,"35° kurang daripada 90°, maka sudut itu ialah sudut tirus."],
+["Sudut yang besarnya 120° ialah sudut ...",["Tirus","Cakah","Refleks","Lurus"],1,"120° lebih daripada 90° tetapi kurang daripada 180°, maka sudut itu cakah."],
+["Sudut yang besarnya 240° ialah sudut ...",["Tirus","Cakah","Refleks","Lurus"],2,"240° lebih daripada 180° tetapi kurang daripada 360°, maka sudut itu refleks."],
+["Berapakah ukuran sudut pada satu garis lurus?",["90°","180°","270°","360°"],1,"Sudut pada garis lurus berukuran 180°."],
+["Antara berikut, yang manakah sudut tirus?",["45°","95°","180°","220°"],0,"45° kurang daripada 90°."],
+["Antara berikut, yang manakah sudut cakah?",["70°","90°","135°","270°"],2,"135° berada antara 90° dengan 180°."],
+["Antara berikut, yang manakah sudut refleks?",["85°","175°","180°","300°"],3,"300° berada antara 180° dengan 360°."],
+["Sudut 89° dikelaskan sebagai ...",["Tirus","Cakah","Refleks","Lurus"],0,"89° kurang daripada 90°."],
+["Sudut 179° dikelaskan sebagai ...",["Tirus","Cakah","Refleks","Lurus"],1,"179° lebih daripada 90° tetapi kurang daripada 180°."],
+["Sudut 181° dikelaskan sebagai ...",["Tirus","Cakah","Refleks","Lurus"],2,"181° lebih daripada 180° dan kurang daripada 360°."],
+["Dua sudut bersebelahan pada satu garis lurus ialah 65° dan x°. Cari x.",["105°","115°","125°","135°"],1,"Jumlah sudut pada garis lurus ialah 180°. Maka x = 180° − 65° = 115°."],
+["Satu sudut pada garis lurus ialah 128°. Cari sudut yang satu lagi.",["42°","52°","62°","72°"],1,"180° − 128° = 52°."],
+["Dua sudut pada garis lurus ialah (x + 20)° dan 100°. Cari x.",["40","50","60","80"],2,"x + 20 + 100 = 180, maka x = 60."],
+["Sudut A ialah 3x° dan sudut B ialah 60°. Kedua-duanya membentuk garis lurus. Cari x.",["30","40","50","60"],1,"3x + 60 = 180, jadi 3x = 120 dan x = 40."],
+["Satu sudut ialah 75°. Sudut bersebelahan dengannya pada garis lurus ialah ...",["75°","95°","105°","115°"],2,"180° − 75° = 105°."],
+["Sudut refleks bagi sudut 110° ialah ...",["220°","240°","250°","290°"],2,"Sudut refleks = 360° − 110° = 250°."],
+["Satu sudut refleks berukuran 215°. Sudut yang lebih kecil di sekeliling titik itu ialah ...",["135°","145°","155°","165°"],1,"360° − 215° = 145°."],
+["Sudut cakah yang manakah paling besar?",["100°","125°","150°","175°"],3,"Semua ialah sudut cakah; 175° ialah yang paling besar."],
+["Sudut tirus yang manakah paling kecil?",["15°","25°","35°","45°"],0,"Semua ialah sudut tirus; 15° ialah yang paling kecil."],
+["Sudut pada garis lurus dibahagi kepada 2 bahagian, iaitu 4x° dan 2x°. Cari x.",["20","25","30","35"],2,"4x + 2x = 180, 6x = 180, maka x = 30."]
+];
+const quiz=document.getElementById('quiz');
+qs.forEach((q,i)=>{let d=document.createElement('div');d.className='q';d.innerHTML=`<div class="tag">SOALAN ${i+1} • ${i<10?'ARAS MUDAH':'ARAS SEDERHANA'}</div><div class="question">${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-q="${i}" data-a="${j}" onclick="choose(${i},${j},this)">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div><div id="f${i}" class="feedback"></div>`;quiz.appendChild(d)});
+function choose(i,j,el){document.querySelectorAll(`[data-q="${i}"]`).forEach(b=>b.classList.remove('sel'));el.classList.add('sel');let q=qs[i],f=document.getElementById('f'+i);if(j===q[2]){f.style.color='#15803d';f.textContent='✓ Betul! '+q[3]}else{f.style.color='#b91c1c';f.textContent='✗ Belum tepat. Pembetulan: jawapan yang betul ialah '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'. '+q[3]}}
+function mark(){let score=0,wrong=0,blank=0;let review='';qs.forEach((q,i)=>{let s=document.querySelector(`[data-q="${i}"].sel`),f=document.getElementById('f'+i),correct=String.fromCharCode(65+q[2])+'. '+q[1][q[2]];if(!s){blank++;f.style.color='#b45309';f.textContent='Belum dijawab. '+q[3];review+=`<div class="q"><b>Soalan ${i+1} — Belum dijawab</b><p>Jawapan betul: <b>${correct}</b></p><p>${q[3]}</p></div>`}else if(Number(s.dataset.a)===q[2]){score++;f.style.color='#15803d';f.textContent='✓ Betul! '+q[3]}else{wrong++;f.style.color='#b91c1c';f.textContent='✗ Salah. '+q[3];review+=`<div class="q"><b>Soalan ${i+1} — Jawapan cikgu/murid: ${s.textContent}</b><p>Jawapan betul: <b>${correct}</b></p><p>Pembetulan: ${q[3]}</p></div>`}});let nama=document.getElementById('nama').value||'Murid';document.getElementById('result').innerHTML=`${nama}<br>JUMLAH MARKAH: ${score}/20<br>Betul: ${score} &nbsp;|&nbsp; Salah: ${wrong} &nbsp;|&nbsp; Tidak dijawab: ${blank}`;let box=document.getElementById('review');box.innerHTML=review?`<h2>📘 Pembetulan Jawapan</h2><p class="small">Semak semua soalan yang salah atau belum dijawab.</p>${review}`:'<h2>🎉 Tahniah! Semua jawapan betul.</h2>';box.scrollIntoView({behavior:'smooth',block:'start'});}
+</script></body></html>
