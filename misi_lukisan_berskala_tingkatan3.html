@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Lukisan Berskala - Matematik Tingkatan 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4ff;color:#172554;font-family:Arial,sans-serif}
+.wrap{max-width:900px;margin:24px auto;padding:16px}.hero{background:linear-gradient(135deg,#1d4ed8,#0f766e);color:white;padding:25px;border-radius:18px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}.hero p{margin:5px}
+.panel{background:white;padding:18px;margin:16px 0;border-radius:15px;box-shadow:0 4px 14px #1e3a8a12}
+input{padding:12px;border:1px solid #cbd5e1;border-radius:9px;width:100%;margin:6px 0 12px;font-size:16px}
+.q{border:1px solid #dbeafe;border-radius:13px;padding:16px;margin:14px 0}.q h3{margin:0 0 12px;font-size:17px}
+.opt{display:block;padding:11px;margin:8px 0;border:1px solid #cbd5e1;border-radius:9px;cursor:pointer}
+.opt:hover{background:#eff6ff}.opt input{width:auto;margin:0 8px 0 0}
+.feedback{display:none;padding:11px;border-radius:9px;margin-top:10px;line-height:1.45}
+.good{display:block;background:#dcfce7;color:#166534}.bad{display:block;background:#fee2e2;color:#991b1b}
+button{background:#1d4ed8;color:white;border:0;border-radius:10px;padding:13px 20px;font-weight:bold;font-size:16px;cursor:pointer}
+button:hover{background:#1e40af}.result{display:none;font-size:18px;line-height:1.7}.small{font-size:13px;color:#64748b}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><h1>📐 MISI LUKISAN BERSKALA</h1><p>Kuiz Matematik Tingkatan 3</p><p>10 soalan • Aras mudah</p></div>
+<div class="panel">
+<label><b>Nama murid</b></label><input id="nama" placeholder="Masukkan nama">
+<label><b>Kelas</b></label><input id="kelas" placeholder="Masukkan kelas">
+<p class="small">Pilih satu jawapan bagi setiap soalan. Maklum balas dan pembetulan akan dipaparkan selepas pilihan dibuat.</p>
+</div>
+<div class="panel" id="quiz"></div>
+<div class="panel"><button onclick="markQuiz()">Hantar Jawapan</button><div class="result" id="result"></div></div>
+</div>
+<script>
+const questions = [
+["Apakah maksud lukisan berskala?",["Lukisan yang dilukis tanpa ukuran","Lukisan yang mewakili objek sebenar dengan nisbah ukuran tertentu","Lukisan yang mesti lebih besar daripada objek sebenar","Lukisan yang hanya menunjukkan warna objek"],1,"Lukisan berskala mewakili objek sebenar dengan menggunakan nisbah atau skala yang tetap."],
+["Skala 1 : 100 bermaksud ...",["1 unit pada lukisan mewakili 100 unit sebenar","100 unit pada lukisan mewakili 1 unit sebenar","1 unit pada lukisan mewakili 10 unit sebenar","Ukuran lukisan sama dengan ukuran sebenar"],0,"Nombor pertama mewakili ukuran pada lukisan dan nombor kedua ukuran sebenar dalam unit yang sama."],
+["Pada pelan, panjang sebuah bilik ialah 5 cm. Skala ialah 1 : 100. Berapakah panjang sebenar bilik itu?",["50 cm","100 cm","500 cm","1 000 cm"],2,"5 × 100 = 500 cm. Panjang sebenar ialah 500 cm atau 5 m."],
+["Panjang sebenar sebuah meja ialah 200 cm. Jika skala lukisan 1 : 50, berapakah panjang meja pada lukisan?",["2 cm","4 cm","10 cm","50 cm"],1,"200 ÷ 50 = 4 cm. Bahagikan ukuran sebenar dengan 50."],
+["Jarak dua tempat pada peta ialah 3 cm. Skala peta ialah 1 : 10 000. Berapakah jarak sebenar dalam cm?",["3 000 cm","10 000 cm","13 000 cm","30 000 cm"],3,"3 × 10 000 = 30 000 cm."],
+["Sebuah lukisan mempunyai skala 1 : 20. Jika panjang objek sebenar 60 cm, berapakah panjang pada lukisan?",["2 cm","3 cm","20 cm","40 cm"],1,"60 ÷ 20 = 3 cm."],
+["Panjang pada lukisan ialah 8 cm dan panjang sebenar ialah 400 cm. Apakah skalanya?",["1 : 20","1 : 40","1 : 50","1 : 80"],0,"8 : 400 boleh dipermudahkan dengan membahagi kedua-dua nombor dengan 8, iaitu 1 : 50. Maaf, pilihan yang betul ialah 1 : 50."],
+["Pada pelan berskala 1 : 200, lebar taman ditunjukkan sebagai 2.5 cm. Berapakah lebar sebenar dalam meter?",["2 m","5 m","10 m","50 m"],1,"2.5 × 200 = 500 cm = 5 m."],
+["Sebuah model kereta mempunyai panjang 10 cm. Panjang kereta sebenar ialah 400 cm. Apakah skala model itu?",["1 : 4","1 : 10","1 : 40","1 : 400"],2,"10 : 400 dipermudahkan dengan membahagi kedua-duanya dengan 10, menjadi 1 : 40."],
+["Pada lukisan berskala 1 : 5, tinggi sebuah objek ialah 6 cm. Berapakah tinggi sebenar objek itu?",["11 cm","20 cm","25 cm","30 cm"],3,"6 × 5 = 30 cm."]
+];
+// Correct Q7 key is C (index 2); explanation corrected to match.
+questions[6][2]=2;
+questions[6][3]="8 : 400 dipermudahkan dengan membahagi kedua-dua nombor dengan 8, iaitu 1 : 50.";
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+ const div=document.createElement('div');div.className='q';
+ div.innerHTML=`<h3>${i+1}. ${q[0]}</h3>`+q[1].map((a,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}" onchange="feedback(${i},${j})">${String.fromCharCode(65+j)}. ${a}</label>`).join('')+`<div class="feedback" id="f${i}"></div>`;
+ quiz.appendChild(div);
+});
+function feedback(i,v){
+ const q=questions[i], f=document.getElementById('f'+i);
+ if(v===q[2]){f.className='feedback good';f.textContent='✓ Betul! '+q[3];}
+ else{f.className='feedback bad';f.textContent='✗ Belum tepat. Jawapan: '+String.fromCharCode(65+q[2])+'. '+q[1][q[2]]+'. '+q[3];}
+}
+function markQuiz(){
+ let score=0,answered=0,wrong=[];
+ questions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(selected){answered++;if(Number(selected.value)===q[2])score++;else wrong.push(i+1);}
+ });
+ const r=document.getElementById('result');r.style.display='block';
+ r.innerHTML=`<hr><h2>Keputusan Kuiz</h2><b>${document.getElementById('nama').value||'Murid'}</b> — ${document.getElementById('kelas').value||'Kelas tidak dinyatakan'}<br><b>Markah: ${score} / 10</b><br>Betul: ${score}<br>Salah: ${answered-score}<br>Tidak dijawab: ${10-answered}<br>${wrong.length?'Soalan yang perlu disemak: '+wrong.join(', '):'Tahniah! Semak semua jawapan anda.'}`;
+ r.scrollIntoView({behavior:'smooth'});
+}
+</script></body></html>
